@@ -1,244 +1,277 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>姓名：宋啟弘　學號：413210054　第一題　隆巨-庫塔法解常微分方程式</title>
+<title>第一題 隆巨-庫塔法解常微分方程式 413210054</title>
 <style>
-:root { --bg:#f7f8fa; --card:#fff; --text:#1f2430; --muted:#6b7280; --accent:#2f5fd0; --border:#e3e6ec; --code:#f0f2f6; --ok:#1a7f4b; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg:#14171d; --card:#1c2029; --text:#e8eaf0; --muted:#9aa3b2; --accent:#7aa2ff; --border:#2a303c; --code:#12151b; --ok:#4cc38a; }
-}
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--text); line-height:1.75;
-  font-family:-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
-.wrap { max-width:920px; margin:0 auto; padding:0 16px 64px; }
-header { padding:32px 0 8px; }
-h1 { margin:0; font-size:1.5rem; }
-h2 { font-size:1.2rem; margin:0 0 8px; }
-h3 { font-size:1rem; margin:20px 0 6px; color:var(--accent); }
-.card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 22px; margin:18px 0; }
-.muted { color:var(--muted); font-size:.92rem; }
-pre { background:var(--code); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto;
-  font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.82rem; line-height:1.5; margin:8px 0; }
-code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.9em; }
-table { border-collapse:collapse; width:100%; font-size:.92rem; display:block; overflow-x:auto; }
-th, td { border:1px solid var(--border); padding:6px 10px; text-align:left; white-space:nowrap; }
-th { background:var(--code); }
-details summary { cursor:pointer; color:var(--accent); margin:8px 0; }
-.ok { color:var(--ok); font-weight:600; }
+:root{--bg:#fafaf8;--fg:#1d1d1b;--mut:#5f5e5a;--card:#fff;--bd:#d8d6ce;--code:#f1efe8;--acc:#185fa5}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1a;--fg:#ecebe5;--mut:#a9a79f;--card:#252523;--bd:#3d3d3a;--code:#2b2b28;--acc:#85b7eb}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}
+main{max-width:920px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:1.35rem;margin:0 0 4px}h2{font-size:1.15rem;margin:34px 0 10px;border-bottom:2px solid var(--acc);padding-bottom:4px}
+.sub{color:var(--mut);font-size:.92rem;margin:0 0 6px}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace;margin:10px 0}
+code{font-family:ui-monospace,Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;margin:10px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--bd);padding:6px 12px;text-align:center}th{background:var(--code)}
+details{border:1px solid var(--bd);border-radius:8px;background:var(--card);margin:10px 0;padding:6px 14px}
+summary{cursor:pointer;font-weight:600;padding:4px 0}
+.note{border-left:4px solid var(--acc);background:var(--card);padding:8px 14px;margin:12px 0;border-radius:0 6px 6px 0}
+nav a{color:var(--acc);margin-right:14px}
 </style>
 </head>
-<body>
-<div class="wrap">
-<header>
-  <h1>姓名：宋啟弘　學號：413210054</h1>
-  <p class="muted">AI 數值方法　第一題：隆巨-庫塔法解二、三、四階常微分方程式　環境：Windows、GNU Fortran 16.2.0（MSYS2 UCRT64）</p>
-</header>
+<body><main>
+<h1>姓名：宋啟弘　學號：413210054</h1>
+<p class="sub">AI 數值方法　第一題：隆巨-庫塔法（Numerical Recipes <code>rkdumb</code>／<code>rk4</code>）</p>
+<nav><a href="q1.html">第一題</a><a href="q2.html">第二題</a></nav>
 
-<section class="card">
-  <h2>第一題（50 分）　隆巨-庫塔法解二、三、四階常微分方程式</h2>
-  <p>題目：使用隆巨-庫塔方法求解任意二階、三階、四階常微分方程式（自行產生題目），並做驗算。</p>
+<h2>第一題（50 分）　隆巨-庫塔法解二、三、四階常微分方程式</h2>
+<p>題目：使用隆巨-庫塔方法求解任意二階、三階、四階常微分方程式（自行產生題目），並做驗算。</p>
 
-  <h3>一、方法</h3>
-  <p>n 階常微分方程式 y<sup>(n)</sup> = f(t, y, y′, …, y<sup>(n−1)</sup>) 先降階成一階方程組：令 y₁ = y、y₂ = y′、…、yₙ = y<sup>(n−1)</sup>，則 yᵢ′ = yᵢ₊₁（i &lt; n），yₙ′ = f。再用古典四階隆巨-庫塔法（RK4）推進，步長為 h：</p>
-  <pre>k1 = F(t,       y)
-k2 = F(t + h/2, y + (h/2)·k1)
-k3 = F(t + h/2, y + (h/2)·k2)
-k4 = F(t + h,   y + h·k3)
-y(t+h) = y(t) + (h/6)·(k1 + 2·k2 + 2·k3 + k4)</pre>
+<h2>一、方法與使用的課本程式</h2>
+<p>本題使用課本資源 <b>Numerical Recipes（Fortran 77）</b>中的 <code>rkdumb.f</code> 與 <code>rk4.f</code>，兩個副程式<b>完全未修改</b>，只由我自己寫的主程式 <code>q1_main.f</code> 呼叫。</p>
+<ul>
+<li><code>rk4(y,dydx,n,x,h,yout,derivs)</code>：用古典四階隆巨-庫塔法由 x 推進一個步長 h。</li>
+<li><code>rkdumb(vstart,nvar,x1,x2,nstep,derivs)</code>：從 x1 到 x2 分成 nstep 步，每步呼叫 <code>rk4</code>，結果存在 <code>COMMON /path/ xx,y</code>（xx 為各步的 x，y(i,k) 為第 i 個變數在第 k 個點的值）。</li>
+</ul>
+<p>n 階 ODE 先降階成一階方程組：令 y₁ = y、y₂ = y′、…、yₙ = y⁽ⁿ⁻¹⁾，則 yᵢ′ = yᵢ₊₁（i &lt; n），yₙ′ = f。每個題目對應一個 <code>derivs</code> 副程式（d2、d3、d4）。<code>rk4</code> 內部的公式為：</p>
+<pre>k1 = F(x,       y)
+k2 = F(x + h/2, y + (h/2)*k1)
+k3 = F(x + h/2, y + (h/2)*k2)
+k4 = F(x + h,   y + h*k3)
+y(x+h) = y(x) + (h/6)*(k1 + 2*k2 + 2*k3 + k4)</pre>
 
-  <h3>二、自訂的三個題目（皆有解析解，用來驗算）</h3>
-  <table>
-    <tr><th>題目</th><th>階數</th><th>方程式</th><th>初始條件</th><th>解析解</th></tr>
-    <tr><td>1</td><td>2</td><td>y″ + 3y′ + 2y = 0</td><td>y(0)=1, y′(0)=0</td><td>2e<sup>−t</sup> − e<sup>−2t</sup></td></tr>
+<h2>二、自訂的三個題目（皆有解析解，用來驗算）</h2>
+<table>
+<tr><th>題目</th><th>階數</th><th>方程式</th><th>初始條件</th><th>解析解</th></tr>
+<tr><td>1</td><td>2</td><td>y″ + 3y′ + 2y = 0</td><td>y(0)=1, y′(0)=0</td><td>2e<sup>−t</sup> − e<sup>−2t</sup></td></tr>
 <tr><td>2</td><td>3</td><td>y‴ − 6y″ + 11y′ − 6y = 0</td><td>y(0)=1, y′(0)=0, y″(0)=0</td><td>3e<sup>t</sup> − 3e<sup>2t</sup> + e<sup>3t</sup></td></tr>
 <tr><td>3</td><td>4</td><td>y⁗ + 5y″ + 4y = 0</td><td>y(0)=1, y′(0)=0, y″(0)=−1, y‴(0)=0</td><td>cos t</td></tr>
-  </table>
-  <p class="muted">解析解檢查（以題 1 為例）：y = 2e<sup>−t</sup> − e<sup>−2t</sup>，y(0) = 2 − 1 = 1，y′ = −2e<sup>−t</sup> + 2e<sup>−2t</sup>，y′(0) = 0，且 y″ + 3y′ + 2y = 0 成立。</p>
+</table>
+<p>解析解檢查（題 1）：y = 2e<sup>−t</sup> − e<sup>−2t</sup>，y(0) = 2 − 1 = 1，y′ = −2e<sup>−t</sup> + 2e<sup>−2t</sup>，y′(0) = 0，且 y″ + 3y′ + 2y = 0 成立。題 2 的特徵根為 1、2、3，由初始條件解得係數 3、−3、1；題 3 的 y = cos t 代入得 cos t − 5cos t + 4cos t = 0。</p>
 
-  <h3>三、程式碼（rk4_ode.f90）</h3>
-  <details><summary>展開程式碼</summary><pre>! rk4_ode.f90
-! Classical 4th-order Runge-Kutta for 2nd, 3rd and 4th order linear ODEs.
-! An n-th order ODE is rewritten as a first-order system y1=y, y2=y&#x27;, ...
-!
-! Problem 1 (2nd order): y&#x27;&#x27; + 3y&#x27; + 2y = 0,        y(0)=1, y&#x27;(0)=0
-!                         exact: y = 2 exp(-t) - exp(-2t)
-! Problem 2 (3rd order): y&#x27;&#x27;&#x27; - 6y&#x27;&#x27; + 11y&#x27; - 6y = 0, y(0)=1, y&#x27;(0)=0, y&#x27;&#x27;(0)=0
-!                         exact: y = 3 exp(t) - 3 exp(2t) + exp(3t)
-! Problem 3 (4th order): y&#x27;&#x27;&#x27;&#x27; + 5y&#x27;&#x27; + 4y = 0,     y(0)=1, y&#x27;(0)=0, y&#x27;&#x27;(0)=-1, y&#x27;&#x27;&#x27;(0)=0
-!                         exact: y = cos(t)
-program rk4_ode
-  implicit none
-  integer, parameter :: dp = kind(1.0d0)
-  real(dp), parameter :: tend = 1.0_dp
-  integer :: prob
+<h2>三、程式碼</h2>
+<p>主程式 <code>q1_main.f</code>（我寫的）：</p>
+<details open><summary>q1_main.f</summary><pre><code>      PROGRAM q1
+C     Q1: Runge-Kutta (Numerical Recipes rkdumb + rk4) for 2nd, 3rd
+C     and 4th order ODEs.  n-th order ODE -&gt; first-order system.
+C
+C     Problem 1 (2nd): y&#x27;&#x27;+3y&#x27;+2y=0          y(0)=1,y&#x27;(0)=0
+C                      exact y = 2exp(-t) - exp(-2t)
+C     Problem 2 (3rd): y&#x27;&#x27;&#x27;-6y&#x27;&#x27;+11y&#x27;-6y=0   y(0)=1,y&#x27;(0)=0,y&#x27;&#x27;(0)=0
+C                      exact y = 3exp(t) - 3exp(2t) + exp(3t)
+C     Problem 3 (4th): y&#x27;&#x27;&#x27;&#x27;+5y&#x27;&#x27;+4y=0       y(0)=1,y&#x27;(0)=0,y&#x27;&#x27;(0)=-1,y&#x27;&#x27;&#x27;(0)=0
+C                      exact y = cos(t)
+      INTEGER NMAX,NSTPMX
+      PARAMETER (NMAX=50,NSTPMX=200)
+      REAL xx(NSTPMX),y(NMAX,NSTPMX)
+      COMMON /path/ xx,y
+      EXTERNAL d2,d3,d4
+      REAL v(4),e1,e2,ex,t1,t2
+      INTEGER ip,nvar,k,nstep
+      REAL exact
+      DO 30 ip=1,3
+        nvar=ip+1
+        WRITE(*,&#x27;(A,I1,A,I1,A)&#x27;) &#x27;=== Problem &#x27;,ip,
+     *    &#x27; (order &#x27;,nvar,&#x27;) ===&#x27;
+        CALL init(ip,v)
+        nstep=10
+        IF (ip.EQ.1) CALL rkdumb(v,nvar,0.,1.,nstep,d2)
+        IF (ip.EQ.2) CALL rkdumb(v,nvar,0.,1.,nstep,d3)
+        IF (ip.EQ.3) CALL rkdumb(v,nvar,0.,1.,nstep,d4)
+        WRITE(*,&#x27;(A)&#x27;)
+     *    &#x27;     t       RK4 y(t)        exact y(t)     |error|&#x27;
+        DO 10 k=1,nstep+1
+          ex=exact(ip,xx(k))
+          WRITE(*,&#x27;(F6.2,3ES17.8)&#x27;) xx(k),y(1,k),ex,ABS(y(1,k)-ex)
+10      CONTINUE
+        e1=ABS(y(1,nstep+1)-exact(ip,xx(nstep+1)))
+C       halve the step size: h=0.05
+        CALL init(ip,v)
+        nstep=20
+        IF (ip.EQ.1) CALL rkdumb(v,nvar,0.,1.,nstep,d2)
+        IF (ip.EQ.2) CALL rkdumb(v,nvar,0.,1.,nstep,d3)
+        IF (ip.EQ.3) CALL rkdumb(v,nvar,0.,1.,nstep,d4)
+        e2=ABS(y(1,nstep+1)-exact(ip,xx(nstep+1)))
+        WRITE(*,&#x27;(A,ES11.4)&#x27;) &#x27;error at t=1, h=0.1  : &#x27;,e1
+        WRITE(*,&#x27;(A,ES11.4)&#x27;) &#x27;error at t=1, h=0.05 : &#x27;,e2
+        WRITE(*,&#x27;(A,F8.3)&#x27;)   &#x27;error ratio (expect ~16): &#x27;,e1/e2
+        WRITE(*,*)
+30    CONTINUE
+      END
 
-  do prob = 1, 3
-    call solve(prob)
-  end do
+      SUBROUTINE init(ip,v)
+      INTEGER ip
+      REAL v(4)
+      v(1)=1.
+      v(2)=0.
+      v(3)=0.
+      v(4)=0.
+      IF (ip.EQ.3) v(3)=-1.
+      RETURN
+      END
 
-contains
+      REAL FUNCTION exact(ip,t)
+      INTEGER ip
+      REAL t
+      IF (ip.EQ.1) exact=2.*EXP(-t)-EXP(-2.*t)
+      IF (ip.EQ.2) exact=3.*EXP(t)-3.*EXP(2.*t)+EXP(3.*t)
+      IF (ip.EQ.3) exact=COS(t)
+      RETURN
+      END
 
-  subroutine rhs(prob, y, dy)
-    integer, intent(in) :: prob
-    real(dp), intent(in) :: y(:)
-    real(dp), intent(out) :: dy(:)
-    select case (prob)
-    case (1)
-      dy(1) = y(2)
-      dy(2) = -3.0_dp*y(2) - 2.0_dp*y(1)
-    case (2)
-      dy(1) = y(2)
-      dy(2) = y(3)
-      dy(3) = 6.0_dp*y(3) - 11.0_dp*y(2) + 6.0_dp*y(1)
-    case (3)
-      dy(1) = y(2)
-      dy(2) = y(3)
-      dy(3) = y(4)
-      dy(4) = -5.0_dp*y(3) - 4.0_dp*y(1)
-    end select
-  end subroutine rhs
+      SUBROUTINE d2(x,y,dydx)
+      REAL x,y(*),dydx(*)
+      dydx(1)=y(2)
+      dydx(2)=-3.*y(2)-2.*y(1)
+      RETURN
+      END
 
-  function exact(prob, t) result(v)
-    integer, intent(in) :: prob
-    real(dp), intent(in) :: t
-    real(dp) :: v
-    select case (prob)
-    case (1)
-      v = 2.0_dp*exp(-t) - exp(-2.0_dp*t)
-    case (2)
-      v = 3.0_dp*exp(t) - 3.0_dp*exp(2.0_dp*t) + exp(3.0_dp*t)
-    case (3)
-      v = cos(t)
-    end select
-  end function exact
+      SUBROUTINE d3(x,y,dydx)
+      REAL x,y(*),dydx(*)
+      dydx(1)=y(2)
+      dydx(2)=y(3)
+      dydx(3)=6.*y(3)-11.*y(2)+6.*y(1)
+      RETURN
+      END
 
-  subroutine init(prob, y)
-    integer, intent(in) :: prob
-    real(dp), intent(out) :: y(:)
-    select case (prob)
-    case (1)
-      y = [1.0_dp, 0.0_dp]
-    case (2)
-      y = [1.0_dp, 0.0_dp, 0.0_dp]
-    case (3)
-      y = [1.0_dp, 0.0_dp, -1.0_dp, 0.0_dp]
-    end select
-  end subroutine init
+      SUBROUTINE d4(x,y,dydx)
+      REAL x,y(*),dydx(*)
+      dydx(1)=y(2)
+      dydx(2)=y(3)
+      dydx(3)=y(4)
+      dydx(4)=-5.*y(3)-4.*y(1)
+      RETURN
+      END</code></pre></details>
+<p>課本副程式（未修改）：</p>
+<details><summary>rkdumb.f</summary><pre><code>      SUBROUTINE rkdumb(vstart,nvar,x1,x2,nstep,derivs)
+      INTEGER nstep,nvar,NMAX,NSTPMX
+      PARAMETER (NMAX=50,NSTPMX=200)
+      REAL x1,x2,vstart(nvar),xx(NSTPMX),y(NMAX,NSTPMX)
+      EXTERNAL derivs
+      COMMON /path/ xx,y
+CU    USES rk4
+      INTEGER i,k
+      REAL h,x,dv(NMAX),v(NMAX)
+      do 11 i=1,nvar
+        v(i)=vstart(i)
+        y(i,1)=v(i)
+11    continue
+      xx(1)=x1
+      x=x1
+      h=(x2-x1)/nstep
+      do 13 k=1,nstep
+        call derivs(x,v,dv)
+        call rk4(v,dv,nvar,x,h,v,derivs)
+        if(x+h.eq.x)pause &#x27;stepsize not significant in rkdumb&#x27;
+        x=x+h
+        xx(k+1)=x
+        do 12 i=1,nvar
+          y(i,k+1)=v(i)
+12      continue
+13    continue
+      return
+      END
+C  (C) Copr. 1986-92 Numerical Recipes Software .</code></pre></details>
+<details><summary>rk4.f</summary><pre><code>      SUBROUTINE rk4(y,dydx,n,x,h,yout,derivs)
+      INTEGER n,NMAX
+      REAL h,x,dydx(n),y(n),yout(n)
+      EXTERNAL derivs
+      PARAMETER (NMAX=50)
+      INTEGER i
+      REAL h6,hh,xh,dym(NMAX),dyt(NMAX),yt(NMAX)
+      hh=h*0.5
+      h6=h/6.
+      xh=x+hh
+      do 11 i=1,n
+        yt(i)=y(i)+hh*dydx(i)
+11    continue
+      call derivs(xh,yt,dyt)
+      do 12 i=1,n
+        yt(i)=y(i)+hh*dyt(i)
+12    continue
+      call derivs(xh,yt,dym)
+      do 13 i=1,n
+        yt(i)=y(i)+h*dym(i)
+        dym(i)=dyt(i)+dym(i)
+13    continue
+      call derivs(x+h,yt,dyt)
+      do 14 i=1,n
+        yout(i)=y(i)+h6*(dydx(i)+dyt(i)+2.*dym(i))
+14    continue
+      return
+      END
+C  (C) Copr. 1986-92 Numerical Recipes Software .</code></pre></details>
+<p>編譯與執行：</p>
+<pre>gfortran -fdefault-real-8 -std=legacy q1_main.f rkdumb.f rk4.f -o q1
+./q1</pre>
+<div class="note">課本程式的 <code>REAL</code> 是單精度。加上 <code>-fdefault-real-8</code> 只是讓編譯器把 <code>REAL</code> 當成雙精度，<b>不用改課本原始碼</b>；這樣誤差才不會被單精度的捨入誤差（約 10⁻⁷）蓋過，h 減半的收斂檢查才看得清楚。<code>-std=legacy</code> 是因為課本程式用了舊式的 <code>pause</code> 敘述。</div>
 
-  subroutine rk4_step(prob, y, h)
-    integer, intent(in) :: prob
-    real(dp), intent(inout) :: y(:)
-    real(dp), intent(in) :: h
-    real(dp) :: k1(size(y)), k2(size(y)), k3(size(y)), k4(size(y))
-    call rhs(prob, y, k1)
-    call rhs(prob, y + 0.5_dp*h*k1, k2)
-    call rhs(prob, y + 0.5_dp*h*k2, k3)
-    call rhs(prob, y + h*k3, k4)
-    y = y + h/6.0_dp*(k1 + 2.0_dp*k2 + 2.0_dp*k3 + k4)
-  end subroutine rk4_step
+<h2>四、執行結果</h2>
+<p>h = 0.1（nstep = 10），y 為原函數值 y₁：</p>
+<pre>=== Problem 1 (order 2) ===
+     t       RK4 y(t)        exact y(t)     |error|
+  0.00   1.00000000E+00   1.00000000E+00   0.00000000E+00
+  0.10   9.90941667E-01   9.90944083E-01   2.41632727E-06
+  0.20   9.67137532E-01   9.67141460E-01   3.92841894E-06
+  0.30   9.32820019E-01   9.32824805E-01   4.78616809E-06
+  0.40   8.91305949E-01   8.91311128E-01   5.17855972E-06
+  0.50   8.45176631E-01   8.45181878E-01   5.24753237E-06
+  0.60   7.96423961E-01   7.96429060E-01   5.09881768E-06
+  0.70   7.46568833E-01   7.46573644E-01   4.81039764E-06
+  0.80   6.96756971E-01   6.96761410E-01   4.43908682E-06
+  0.90   6.47836406E-01   6.47840431E-01   4.02564129E-06
+  1.00   6.00420000E-01   6.00423599E-01   3.59871179E-06
+error at t=1, h=0.1  :  3.5987E-06
+error at t=1, h=0.05 :  2.0523E-07
+error ratio (expect ~16):   17.535
 
-  subroutine solve(prob)
-    integer, intent(in) :: prob
-    real(dp) :: h(2), err(2), t
-    real(dp), allocatable :: y(:)
-    integer :: m, i, nsteps
+=== Problem 2 (order 3) ===
+     t       RK4 y(t)        exact y(t)     |error|
+  0.00   1.00000000E+00   1.00000000E+00   0.00000000E+00
+  0.10   1.00115000E+00   1.00116329E+00   1.32873224E-05
+  0.20   1.01081511E+00   1.01085298E+00   3.78729889E-05
+  0.30   1.04274276E+00   1.04282313E+00   8.03723668E-05
+  0.40   1.11881754E+00   1.11896823E+00   1.50692297E-04
+  0.50   1.27274387E+00   1.27300740E+00   2.63527802E-04
+  0.60   1.55521259E+00   1.55565310E+00   4.40502410E-04
+  0.70   2.04111492E+00   2.04182813E+00   7.13218758E-04
+  0.80   2.83957430E+00   2.84070189E+00   1.12759372E-03
+  0.90   4.10784866E+00   4.10959867E+00   1.75000258E-03
+  1.00   6.07053815E+00   6.07321411E+00   2.67596610E-03
+error at t=1, h=0.1  :  2.6760E-03
+error at t=1, h=0.05 :  1.9080E-04
+error ratio (expect ~16):   14.025
 
-    allocate(y(prob + 1))
-    h = [0.1_dp, 0.05_dp]
+=== Problem 3 (order 4) ===
+     t       RK4 y(t)        exact y(t)     |error|
+  0.00   1.00000000E+00   1.00000000E+00   0.00000000E+00
+  0.10   9.95004167E-01   9.95004165E-01   1.38864087E-09
+  0.20   9.80066597E-01   9.80066578E-01   1.93983417E-08
+  0.30   9.55336543E-01   9.55336489E-01   5.37383698E-08
+  0.40   9.21061098E-01   9.21060994E-01   1.03789721E-07
+  0.50   8.77582731E-01   8.77582562E-01   1.68614064E-07
+  0.60   8.25335862E-01   8.25335615E-01   2.46967490E-07
+  0.70   7.64842525E-01   7.64842187E-01   3.37318902E-07
+  0.80   6.96707147E-01   6.96706709E-01   4.37872788E-07
+  0.90   6.21610515E-01   6.21609968E-01   5.46596080E-07
+  1.00   5.40302967E-01   5.40302306E-01   6.61248744E-07
+error at t=1, h=0.1  :  6.6125E-07
+error at t=1, h=0.05 :  4.2615E-08
+error ratio (expect ~16):   15.517</pre>
 
-    print &#x27;(A,I0,A,I0,A)&#x27;, &#x27;=== Problem &#x27;, prob, &#x27; (order &#x27;, prob + 1, &#x27;) ===&#x27;
-    do m = 1, 2
-      call init(prob, y)
-      nsteps = nint(tend / h(m))
-      if (m == 1) then
-        print &#x27;(A)&#x27;, &#x27;     t        RK4 y(t)          exact y(t)        |error|&#x27;
-        print &#x27;(F6.2,3ES18.8)&#x27;, 0.0_dp, y(1), exact(prob, 0.0_dp), abs(y(1) - exact(prob, 0.0_dp))
-      end if
-      do i = 1, nsteps
-        call rk4_step(prob, y, h(m))
-        t = i * h(m)
-        if (m == 1) then
-          print &#x27;(F6.2,3ES18.8)&#x27;, t, y(1), exact(prob, t), abs(y(1) - exact(prob, t))
-        end if
-      end do
-      err(m) = abs(y(1) - exact(prob, tend))
-    end do
-
-    print &#x27;(A,ES12.4)&#x27;, &#x27;error at t=1, h=0.1  : &#x27;, err(1)
-    print &#x27;(A,ES12.4)&#x27;, &#x27;error at t=1, h=0.05 : &#x27;, err(2)
-    print &#x27;(A,F8.3,A)&#x27;, &#x27;error ratio (expect about 16 for 4th order): &#x27;, err(1)/err(2), &#x27;&#x27;
-    print *
-    deallocate(y)
-  end subroutine solve
-
-end program rk4_ode
-</pre></details>
-  <p class="muted">編譯與執行：<code>gfortran rk4_ode.f90 -o rk4_ode</code>、<code>./rk4_ode</code>。程式以步長 h = 0.1 逐步輸出 t = 0 到 1 的數值解與解析解，並另以 h = 0.05 重算 t = 1 的誤差。</p>
-
-  <h3>四、執行結果</h3>
-  <pre>=== Problem 1 (order 2) ===
-     t        RK4 y(t)          exact y(t)        |error|
-  0.00    1.00000000E+00    1.00000000E+00    0.00000000E+00
-  0.10    9.90941667E-01    9.90944083E-01    2.41632727E-06
-  0.20    9.67137532E-01    9.67141460E-01    3.92841894E-06
-  0.30    9.32820019E-01    9.32824805E-01    4.78616809E-06
-  0.40    8.91305949E-01    8.91311128E-01    5.17855972E-06
-  0.50    8.45176631E-01    8.45181878E-01    5.24753237E-06
-  0.60    7.96423961E-01    7.96429060E-01    5.09881768E-06
-  0.70    7.46568833E-01    7.46573644E-01    4.81039763E-06
-  0.80    6.96756971E-01    6.96761410E-01    4.43908682E-06
-  0.90    6.47836406E-01    6.47840431E-01    4.02564129E-06
-  1.00    6.00420000E-01    6.00423599E-01    3.59871179E-06
-error at t=1, h=0.1  :   3.5987E-06
-error at t=1, h=0.05 :   2.0523E-07
-error ratio (expect about 16 for 4th order):   17.535</pre>
-  <pre>=== Problem 2 (order 3) ===
-     t        RK4 y(t)          exact y(t)        |error|
-  0.00    1.00000000E+00    1.00000000E+00    0.00000000E+00
-  0.10    1.00115000E+00    1.00116329E+00    1.32873224E-05
-  0.20    1.01081511E+00    1.01085298E+00    3.78729889E-05
-  0.30    1.04274276E+00    1.04282313E+00    8.03723668E-05
-  0.40    1.11881754E+00    1.11896823E+00    1.50692297E-04
-  0.50    1.27274387E+00    1.27300740E+00    2.63527802E-04
-  0.60    1.55521259E+00    1.55565310E+00    4.40502410E-04
-  0.70    2.04111492E+00    2.04182813E+00    7.13218758E-04
-  0.80    2.83957430E+00    2.84070189E+00    1.12759372E-03
-  0.90    4.10784866E+00    4.10959867E+00    1.75000258E-03
-  1.00    6.07053815E+00    6.07321411E+00    2.67596610E-03
-error at t=1, h=0.1  :   2.6760E-03
-error at t=1, h=0.05 :   1.9080E-04
-error ratio (expect about 16 for 4th order):   14.025</pre>
-  <pre>=== Problem 3 (order 4) ===
-     t        RK4 y(t)          exact y(t)        |error|
-  0.00    1.00000000E+00    1.00000000E+00    0.00000000E+00
-  0.10    9.95004167E-01    9.95004165E-01    1.38864087E-09
-  0.20    9.80066597E-01    9.80066578E-01    1.93983417E-08
-  0.30    9.55336543E-01    9.55336489E-01    5.37383698E-08
-  0.40    9.21061098E-01    9.21060994E-01    1.03789721E-07
-  0.50    8.77582731E-01    8.77582562E-01    1.68614064E-07
-  0.60    8.25335862E-01    8.25335615E-01    2.46967490E-07
-  0.70    7.64842525E-01    7.64842187E-01    3.37318902E-07
-  0.80    6.96707147E-01    6.96706709E-01    4.37872788E-07
-  0.90    6.21610515E-01    6.21609968E-01    5.46596080E-07
-  1.00    5.40302967E-01    5.40302306E-01    6.61248744E-07
-error at t=1, h=0.1  :   6.6125E-07
-error at t=1, h=0.05 :   4.2615E-08
-error ratio (expect about 16 for 4th order):   15.517</pre>
-
-  <h3>五、驗算</h3>
-  <p>(1) 每個題目的數值解都與解析解逐點比對，各列 |error| 即為差值，t = 1 時皆很小。<br>
-  (2) 四階 RK4 的整體誤差為 O(h⁴)，步長由 0.1 減半為 0.05 時，誤差應縮小約 2⁴ = 16 倍。實際結果：</p>
-  <table>
-    <tr><th>題目</th><th>t=1 誤差（h=0.1）</th><th>t=1 誤差（h=0.05）</th><th>誤差比</th></tr>
-    <tr><td>二階</td><td>3.5987E-06</td><td>2.0523E-07</td><td>17.53</td></tr>
+<h2>五、驗算</h2>
+<p>(1) 每個題目的數值解都與解析解逐點比對，各列 |error| 即為差值，t = 1 時皆很小。</p>
+<p>(2) 四階 RK4 的整體誤差為 O(h⁴)，步長由 0.1 減半為 0.05 時，誤差應縮小約 2⁴ = 16 倍。實際結果：</p>
+<table>
+<tr><th>題目</th><th>t=1 誤差（h=0.1）</th><th>t=1 誤差（h=0.05）</th><th>誤差比</th></tr>
+<tr><td>二階</td><td>3.5987E-06</td><td>2.0523E-07</td><td>17.53</td></tr>
 <tr><td>三階</td><td>2.6760E-03</td><td>1.9080E-04</td><td>14.03</td></tr>
 <tr><td>四階</td><td>6.6125E-07</td><td>4.2615E-08</td><td>15.52</td></tr>
-  </table>
-  <p>三個誤差比（約 17.5、14.0、15.5）都接近 16，符合四階收斂，證明程式實作正確。三階題目的誤差較大，是因為解 3eᵗ − 3e²ᵗ + e³ᵗ 在 t = 1 時數值已達約 6.07 且成長很快，絕對誤差隨之放大。</p>
-</section>
+</table>
+<p>三個誤差比（約 17.5、14.0、15.5）都接近 16，符合四階收斂，證明課本的 <code>rkdumb</code>／<code>rk4</code> 被正確呼叫、結果可信。三階題目的絕對誤差較大，是因為解 3eᵗ − 3e²ᵗ + e³ᵗ 在 t = 1 時已達約 6.07 且成長很快。</p>
 
-</div>
-</body>
-</html>
+</main></body></html>

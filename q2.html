@@ -1,154 +1,255 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>姓名：宋啟弘　學號：413210054　第二題　高斯-喬登法求 4×4 反矩陣</title>
+<title>第二題 gaussj 求 4x4 反矩陣 413210054</title>
 <style>
-:root { --bg:#f7f8fa; --card:#fff; --text:#1f2430; --muted:#6b7280; --accent:#2f5fd0; --border:#e3e6ec; --code:#f0f2f6; --ok:#1a7f4b; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg:#14171d; --card:#1c2029; --text:#e8eaf0; --muted:#9aa3b2; --accent:#7aa2ff; --border:#2a303c; --code:#12151b; --ok:#4cc38a; }
-}
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--text); line-height:1.75;
-  font-family:-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
-.wrap { max-width:920px; margin:0 auto; padding:0 16px 64px; }
-header { padding:32px 0 8px; }
-h1 { margin:0; font-size:1.5rem; }
-h2 { font-size:1.2rem; margin:0 0 8px; }
-h3 { font-size:1rem; margin:20px 0 6px; color:var(--accent); }
-.card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 22px; margin:18px 0; }
-.muted { color:var(--muted); font-size:.92rem; }
-pre { background:var(--code); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto;
-  font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.82rem; line-height:1.5; margin:8px 0; }
-code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.9em; }
-table { border-collapse:collapse; width:100%; font-size:.92rem; display:block; overflow-x:auto; }
-th, td { border:1px solid var(--border); padding:6px 10px; text-align:left; white-space:nowrap; }
-th { background:var(--code); }
-details summary { cursor:pointer; color:var(--accent); margin:8px 0; }
-.ok { color:var(--ok); font-weight:600; }
+:root{--bg:#fafaf8;--fg:#1d1d1b;--mut:#5f5e5a;--card:#fff;--bd:#d8d6ce;--code:#f1efe8;--acc:#185fa5}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1a;--fg:#ecebe5;--mut:#a9a79f;--card:#252523;--bd:#3d3d3a;--code:#2b2b28;--acc:#85b7eb}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75}
+main{max-width:920px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:1.35rem;margin:0 0 4px}h2{font-size:1.15rem;margin:34px 0 10px;border-bottom:2px solid var(--acc);padding-bottom:4px}
+.sub{color:var(--mut);font-size:.92rem;margin:0 0 6px}
+pre{background:var(--code);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace;margin:10px 0}
+code{font-family:ui-monospace,Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;margin:10px 0;display:block;overflow-x:auto}
+th,td{border:1px solid var(--bd);padding:6px 12px;text-align:center}th{background:var(--code)}
+details{border:1px solid var(--bd);border-radius:8px;background:var(--card);margin:10px 0;padding:6px 14px}
+summary{cursor:pointer;font-weight:600;padding:4px 0}
+.note{border-left:4px solid var(--acc);background:var(--card);padding:8px 14px;margin:12px 0;border-radius:0 6px 6px 0}
+nav a{color:var(--acc);margin-right:14px}
 </style>
 </head>
-<body>
-<div class="wrap">
-<header>
-  <h1>姓名：宋啟弘　學號：413210054</h1>
-  <p class="muted">AI 數值方法　第二題：Fortran 高斯-喬登法求 4×4 反矩陣　環境：Windows、GNU Fortran 16.2.0（MSYS2 UCRT64）</p>
-</header>
+<body><main>
+<h1>姓名：宋啟弘　學號：413210054</h1>
+<p class="sub">AI 數值方法　第二題：Fortran 以 Numerical Recipes <code>gaussj</code> 求 4×4 反矩陣</p>
+<nav><a href="q1.html">第一題</a><a href="q2.html">第二題</a></nav>
 
-<section class="card">
-  <h2>第二題（50 分）　Fortran 以高斯-喬登法求 4×4 反矩陣</h2>
-  <p>題目：寫個 Fortran 程式，使用 Gauss-Jordan 找出 4×4 矩陣的反矩陣，並做驗算。</p>
+<h2>第二題（50 分）　Fortran 以 gaussj 求 4×4 反矩陣</h2>
+<p>題目：寫個 Fortran 程式，使用 gaussj 找出 4×4 矩陣的反矩陣，並做驗算。</p>
 
-  <h3>一、方法</h3>
-  <p>將 A 與單位矩陣 I 並排成增廣矩陣 [A | I]，逐行 k = 1…4 進行：(1) 部分選主元，在第 k 行（k 列以下）挑絕對值最大者換到第 k 列；(2) 把主元列除以主元，使主元變 1；(3) 用主元列消去其他所有列的第 k 行元素。完成後左半變成 I，右半即為 A⁻¹。若主元絕對值小於 10⁻¹²，判定矩陣為奇異並停止。</p>
-  <p>測試矩陣：</p>
-  <pre>A = [ 2  1  1  0 ]
+<h2>一、方法與使用的課本程式</h2>
+<p>本題使用課本資源 <b>Numerical Recipes（Fortran 77）</b>中的 <code>gaussj.f</code>（<b>未修改</b>），由我自己寫的主程式 <code>q2_main.f</code> 呼叫。</p>
+<p><code>gaussj(a,n,np,b,m,mp)</code> 是帶「全主元（full pivoting）」的 Gauss-Jordan 消去法：</p>
+<ul>
+<li><code>a(np,np)</code>：輸入 n×n 矩陣 A，<b>返回時被其反矩陣 A⁻¹ 取代</b>。</li>
+<li><code>b(np,mp)</code>：輸入 n×m 的右端矩陣，返回時成為 A⁻¹b 的解。</li>
+<li>每一步在尚未用過的列與行中找絕對值最大的元素當主元，換到對角線、除以主元使其為 1，再用該列消去其他所有列；最後把行交換還原，a 即為 A⁻¹。主元為 0 時會以 <code>pause</code> 報告「singular matrix」。</li>
+</ul>
+<p>求反矩陣時令 b = 單位矩陣 I（m = n = 4）：此時返回的 a 與 b 都應等於 A⁻¹，可互相對照。</p>
+<p>測試矩陣：</p>
+<pre>A = [ 2  1  1  0 ]
     [ 4  3  3  1 ]
     [ 8  7  9  5 ]
     [ 6  7  9  8 ]</pre>
 
-  <h3>二、程式碼（gaussj_inverse.f90）</h3>
-  <details><summary>展開程式碼</summary><pre>! gaussj_inverse.f90
-! Inverse of a 4x4 matrix by Gauss-Jordan elimination with partial pivoting.
-! Build the augmented matrix [A | I], reduce the left half to I,
-! and the right half becomes the inverse. Verify with A * Ainv = I.
-program gaussj_inverse
-  implicit none
-  integer, parameter :: dp = kind(1.0d0)
-  integer, parameter :: n = 4
-  real(dp) :: a(n,n), aug(n,2*n), ainv(n,n), prod(n,n), eye(n,n)
-  real(dp) :: tmp(2*n), piv, err
-  integer :: i, k, p
+<h2>二、程式碼</h2>
+<p>主程式 <code>q2_main.f</code>（我寫的）：</p>
+<details open><summary>q2_main.f</summary><pre><code>      PROGRAM q2
+C     Q2: inverse of a 4x4 matrix with Numerical Recipes gaussj.
+C     gaussj(a,n,np,b,m,mp): a is replaced by its inverse; with b = I
+C     the solution matrix b = A^(-1)*I is also the inverse (cross-check).
+      INTEGER NP,MP
+      PARAMETER (NP=4,MP=4)
+      REAL a(NP,NP),ai(NP,NP),b(NP,MP),p(NP,NP),dmax,d1,d2
+      INTEGER i,j,k
+      DATA ((a(i,j),j=1,4),i=1,4) /
+     *   2.,1.,1.,0.,
+     *   4.,3.,3.,1.,
+     *   8.,7.,9.,5.,
+     *   6.,7.,9.,8. /
+      DO 12 i=1,NP
+        DO 11 j=1,NP
+          ai(i,j)=a(i,j)
+          b(i,j)=0.
+11      CONTINUE
+        b(i,i)=1.
+12    CONTINUE
+      WRITE(*,&#x27;(A)&#x27;) &#x27;A =&#x27;
+      CALL show(a)
+      CALL gaussj(ai,4,NP,b,4,MP)
+      WRITE(*,&#x27;(A)&#x27;) &#x27;Inverse of A from gaussj (array a on return) =&#x27;
+      CALL show(ai)
+      WRITE(*,&#x27;(A)&#x27;) &#x27;Solution matrix b on return (with b=I) =&#x27;
+      CALL show(b)
+      dmax=0.
+      DO 14 i=1,NP
+        DO 13 j=1,NP
+          dmax=MAX(dmax,ABS(ai(i,j)-b(i,j)))
+13      CONTINUE
+14    CONTINUE
+      WRITE(*,&#x27;(A,ES12.4)&#x27;) &#x27;max |a_inv - b|     = &#x27;,dmax
+C     verification 1: A * Ainv
+      DO 17 i=1,NP
+        DO 16 j=1,NP
+          p(i,j)=0.
+          DO 15 k=1,NP
+            p(i,j)=p(i,j)+a(i,k)*ai(k,j)
+15        CONTINUE
+16      CONTINUE
+17    CONTINUE
+      WRITE(*,&#x27;(A)&#x27;) &#x27;Check: A * Ainv =&#x27;
+      CALL show(p)
+      d1=0.
+      DO 19 i=1,NP
+        DO 18 j=1,NP
+          IF (i.EQ.j) THEN
+            d1=MAX(d1,ABS(p(i,j)-1.))
+          ELSE
+            d1=MAX(d1,ABS(p(i,j)))
+          ENDIF
+18      CONTINUE
+19    CONTINUE
+C     verification 2: Ainv * A
+      DO 23 i=1,NP
+        DO 22 j=1,NP
+          p(i,j)=0.
+          DO 21 k=1,NP
+            p(i,j)=p(i,j)+ai(i,k)*a(k,j)
+21        CONTINUE
+22      CONTINUE
+23    CONTINUE
+      d2=0.
+      DO 25 i=1,NP
+        DO 24 j=1,NP
+          IF (i.EQ.j) THEN
+            d2=MAX(d2,ABS(p(i,j)-1.))
+          ELSE
+            d2=MAX(d2,ABS(p(i,j)))
+          ENDIF
+24      CONTINUE
+25    CONTINUE
+      WRITE(*,&#x27;(A,ES12.4)&#x27;) &#x27;max |A*Ainv - I| = &#x27;,d1
+      WRITE(*,&#x27;(A,ES12.4)&#x27;) &#x27;max |Ainv*A - I| = &#x27;,d2
+      END
 
-  ! Test matrix (entered row by row)
-  a = reshape([ 2.0_dp, 1.0_dp, 1.0_dp, 0.0_dp, &amp;
-                4.0_dp, 3.0_dp, 3.0_dp, 1.0_dp, &amp;
-                8.0_dp, 7.0_dp, 9.0_dp, 5.0_dp, &amp;
-                6.0_dp, 7.0_dp, 9.0_dp, 8.0_dp ], [n, n], order=[2, 1])
+      SUBROUTINE show(m)
+      REAL m(4,4)
+      INTEGER r
+      DO 10 r=1,4
+        WRITE(*,&#x27;(4F14.8)&#x27;) m(r,1),m(r,2),m(r,3),m(r,4)
+10    CONTINUE
+      RETURN
+      END</code></pre></details>
+<p>課本副程式（未修改）：</p>
+<details><summary>gaussj.f</summary><pre><code>      SUBROUTINE gaussj(a,n,np,b,m,mp)
+      INTEGER m,mp,n,np,NMAX
+      REAL a(np,np),b(np,mp)
+      PARAMETER (NMAX=50)
+      INTEGER i,icol,irow,j,k,l,ll,indxc(NMAX),indxr(NMAX),ipiv(NMAX)
+      REAL big,dum,pivinv
+      do 11 j=1,n
+        ipiv(j)=0
+11    continue
+      do 22 i=1,n
+        big=0.
+        do 13 j=1,n
+          if(ipiv(j).ne.1)then
+            do 12 k=1,n
+              if (ipiv(k).eq.0) then
+                if (abs(a(j,k)).ge.big)then
+                  big=abs(a(j,k))
+                  irow=j
+                  icol=k
+                endif
+              else if (ipiv(k).gt.1) then
+                pause &#x27;singular matrix in gaussj&#x27;
+              endif
+12          continue
+          endif
+13      continue
+        ipiv(icol)=ipiv(icol)+1
+        if (irow.ne.icol) then
+          do 14 l=1,n
+            dum=a(irow,l)
+            a(irow,l)=a(icol,l)
+            a(icol,l)=dum
+14        continue
+          do 15 l=1,m
+            dum=b(irow,l)
+            b(irow,l)=b(icol,l)
+            b(icol,l)=dum
+15        continue
+        endif
+        indxr(i)=irow
+        indxc(i)=icol
+        if (a(icol,icol).eq.0.) pause &#x27;singular matrix in gaussj&#x27;
+        pivinv=1./a(icol,icol)
+        a(icol,icol)=1.
+        do 16 l=1,n
+          a(icol,l)=a(icol,l)*pivinv
+16      continue
+        do 17 l=1,m
+          b(icol,l)=b(icol,l)*pivinv
+17      continue
+        do 21 ll=1,n
+          if(ll.ne.icol)then
+            dum=a(ll,icol)
+            a(ll,icol)=0.
+            do 18 l=1,n
+              a(ll,l)=a(ll,l)-a(icol,l)*dum
+18          continue
+            do 19 l=1,m
+              b(ll,l)=b(ll,l)-b(icol,l)*dum
+19          continue
+          endif
+21      continue
+22    continue
+      do 24 l=n,1,-1
+        if(indxr(l).ne.indxc(l))then
+          do 23 k=1,n
+            dum=a(k,indxr(l))
+            a(k,indxr(l))=a(k,indxc(l))
+            a(k,indxc(l))=dum
+23        continue
+        endif
+24    continue
+      return
+      END
+C  (C) Copr. 1986-92 Numerical Recipes Software .</code></pre></details>
+<p>編譯與執行：</p>
+<pre>gfortran -fdefault-real-8 -std=legacy q2_main.f gaussj.f -o q2
+./q2</pre>
+<div class="note">課本程式的 <code>REAL</code> 是單精度；<code>-fdefault-real-8</code> 讓編譯器改用雙精度而不必修改課本原始碼，<code>-std=legacy</code> 是因為課本程式使用舊式 <code>pause</code> 敘述。</div>
 
-  eye = 0.0_dp
-  do i = 1, n
-    eye(i, i) = 1.0_dp
-  end do
-
-  aug(:, 1:n) = a
-  aug(:, n+1:2*n) = eye
-
-  do k = 1, n
-    ! partial pivoting: pick the row with the largest |entry| in column k
-    p = k - 1 + maxloc(abs(aug(k:n, k)), dim=1)
-    if (abs(aug(p, k)) &lt; 1.0e-12_dp) then
-      print &#x27;(A)&#x27;, &#x27;Matrix is singular.&#x27;
-      stop 1
-    end if
-    if (p /= k) then
-      tmp = aug(k, :)
-      aug(k, :) = aug(p, :)
-      aug(p, :) = tmp
-    end if
-    ! normalise the pivot row
-    piv = aug(k, k)
-    aug(k, :) = aug(k, :) / piv
-    ! eliminate column k from every other row
-    do i = 1, n
-      if (i /= k) then
-        aug(i, :) = aug(i, :) - aug(i, k) * aug(k, :)
-      end if
-    end do
-  end do
-
-  ainv = aug(:, n+1:2*n)
-
-  print &#x27;(A)&#x27;, &#x27;A =&#x27;
-  call show(a)
-  print &#x27;(A)&#x27;, &#x27;Inverse of A (Gauss-Jordan) =&#x27;
-  call show(ainv)
-
-  prod = matmul(a, ainv)
-  print &#x27;(A)&#x27;, &#x27;Check: A * Ainv =&#x27;
-  call show(prod)
-  err = maxval(abs(prod - eye))
-  print &#x27;(A,ES12.4)&#x27;, &#x27;max |A*Ainv - I| = &#x27;, err
-
-  prod = matmul(ainv, a)
-  err = maxval(abs(prod - eye))
-  print &#x27;(A,ES12.4)&#x27;, &#x27;max |Ainv*A - I| = &#x27;, err
-
-contains
-
-  subroutine show(m)
-    real(dp), intent(in) :: m(:,:)
-    integer :: r
-    do r = 1, size(m, 1)
-      print &#x27;(4F14.8)&#x27;, m(r, :)
-    end do
-  end subroutine show
-
-end program gaussj_inverse
-</pre></details>
-  <p class="muted">編譯與執行：<code>gfortran gaussj_inverse.f90 -o gaussj_inverse</code>、<code>./gaussj_inverse</code>。</p>
-
-  <h3>三、執行結果</h3>
-  <pre>A =
+<h2>三、執行結果</h2>
+<pre>A =
     2.00000000    1.00000000    1.00000000    0.00000000
     4.00000000    3.00000000    3.00000000    1.00000000
     8.00000000    7.00000000    9.00000000    5.00000000
     6.00000000    7.00000000    9.00000000    8.00000000
-Inverse of A (Gauss-Jordan) =
+Inverse of A from gaussj (array a on return) =
     2.25000000   -0.75000000   -0.25000000    0.25000000
    -3.00000000    2.50000000   -0.50000000   -0.00000000
    -0.50000000   -1.00000000    1.00000000   -0.50000000
     1.50000000   -0.50000000   -0.50000000    0.50000000
+Solution matrix b on return (with b=I) =
+    2.25000000   -0.75000000   -0.25000000    0.25000000
+   -3.00000000    2.50000000   -0.50000000   -0.00000000
+   -0.50000000   -1.00000000    1.00000000   -0.50000000
+    1.50000000   -0.50000000   -0.50000000    0.50000000
+max |a_inv - b|     =   0.0000E+00
+Check: A * Ainv =
+    1.00000000    0.00000000    0.00000000    0.00000000
+    0.00000000    1.00000000   -0.00000000    0.00000000
+    0.00000000   -0.00000000    1.00000000    0.00000000
+    0.00000000    0.00000000    0.00000000    1.00000000
 max |A*Ainv - I| =   3.5527E-15
-max |Ainv*A - I| =   1.7764E-15</pre>
-  <p class="muted">另外程式也印出 A × A⁻¹，結果對角線為 1、其餘為 0（約 10⁻¹⁵ 等級的浮點數誤差，此處省略逐項列印）。</p>
+max |Ainv*A - I| =   1.5543E-15</pre>
 
-  <h3>四、驗算</h3>
-  <p>(1) 程式計算 A × A⁻¹ 與 A⁻¹ × A，兩者與單位矩陣 I 的最大差分別為 3.5527×10⁻¹⁵ 與 1.7764×10⁻¹⁵，接近機器誤差，故 A⁻¹ 正確。<br>
-  (2) 手算抽查：A 的第 1 列乘 A⁻¹ 的第 1 行 = 2×2.25 + 1×(−3) + 1×(−0.5) + 0×1.5 = 4.5 − 3 − 0.5 = 1 ✓；A 的第 1 列乘 A⁻¹ 的第 2 行 = 2×(−0.75) + 1×2.5 + 1×(−1) + 0×(−0.5) = −1.5 + 2.5 − 1 = 0 ✓。<br>
-  (3) 反矩陣元素皆為簡單分數（如 9/4、−3/4、5/2），與 det(A) = 8 一致。</p>
-</section>
-</div>
-</body>
-</html>
+<h2>四、驗算</h2>
+<p>(1) 程式計算 A × A⁻¹ 與 A⁻¹ × A，兩者與單位矩陣 I 的最大差分別為 3.5527×10⁻¹⁵ 與 1.5543×10⁻¹⁵，接近機器誤差，故 A⁻¹ 正確。</p>
+<p>(2) <code>gaussj</code> 返回的 a 與 b 兩個結果逐項相同（max |a − b| = 0），互相印證。</p>
+<p>(3) 手算抽查：</p>
+<ul>
+<li>A 第 1 列 × A⁻¹ 第 1 行 = 2×2.25 + 1×(−3) + 1×(−0.5) + 0×1.5 = 4.5 − 3 − 0.5 = 1 ✓</li>
+<li>A 第 1 列 × A⁻¹ 第 2 行 = 2×(−0.75) + 1×2.5 + 1×(−1) + 0×(−0.5) = −1.5 + 2.5 − 1 = 0 ✓</li>
+<li>A 第 2 列 × A⁻¹ 第 4 行 = 4×0.25 + 3×0 + 3×(−0.5) + 1×0.5 = 1 − 1.5 + 0.5 = 0 ✓</li>
+<li>A 第 4 列 × A⁻¹ 第 1 行 = 6×2.25 + 7×(−3) + 9×(−0.5) + 8×1.5 = 13.5 − 21 − 4.5 + 12 = 0 ✓</li>
+</ul>
+<p>(4) 另以 Python numpy 的 <code>numpy.linalg.inv</code> 獨立計算，得到同一個反矩陣，且 det(A) = 8，反矩陣元素皆為 1/4 的倍數，與 det = 8 一致。</p>
+
+</main></body></html>
